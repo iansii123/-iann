@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Open Me</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #eaeaea;
+    font-family: Arial, sans-serif;
+}
+
+/* Folder */
+.folder {
+    width: 200px;
+    height: 140px;
+    background: #f4c542;
+    position: relative;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.folder:hover {
+    transform: scale(1.05);
+}
+
+.folder::before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: 15px;
+    width: 80px;
+    height: 30px;
+    background: #e0b233;
+    border-radius: 5px 5px 0 0;
+}
+
+/* Letter */
+.letter {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 320px;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+    transition: 0.5s;
+}
+
+.letter.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Hide folder when opened */
+.folder.open {
+    opacity: 0;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+p {
+    font-size: 15px;
+    line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="folder" onclick="openFolder()"></div>
+
+<div class="letter" id="letter">
+    <h2>Hello</h2>
+
+    <p>
+        I’ve been meaning to say this for a while now,
+        but I never really found the right moment.
+    </p>
+
+    <p>
+        Ngayon lang ako nagkaroon ng lakas ng loob para sabihin sayo.
+    </p>
+
+    <p>
+        Being around you feels different in a good way.
+    </p>
+
+    <p><b>I like you.</b></p>
+
+    <p>
+        No pressure. I just wanted you to know.
+    </p>
+</div>
+
+<script>
+function openFolder() {
+    document.querySelector('.folder').classList.add('open');
+    document.getElementById('letter').classList.add('show');
+}
+</script>
+
+</body>
+</html>
